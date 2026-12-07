@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "allowed_clock_skew_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000
+    },
+    "spans": {
+      "minItems": 1,
+      "maxItems": 1000,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "service": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "operation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": -8640000000000000,
+            "maximum": 8640000000000000
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": -8640000000000000,
+            "maximum": 8640000000000000
+          }
+        },
+        "required": [
+          "id",
+          "parent_id",
+          "service",
+          "operation",
+          "start_ms",
+          "end_ms"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "allowed_clock_skew_ms",
+    "spans"
+  ],
+  "additionalProperties": false
+}
